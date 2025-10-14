@@ -3,6 +3,8 @@
 <head>
     <link rel="stylesheet" href="style.css">
     <title>13523124-Muhammad Raihaan Perdana-Portfolio-Website</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
 </head>
 <body>
     <nav class="navbar">
@@ -414,5 +416,18 @@
             </div>
         </section>
     </main>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('ServiceWorker registration successful with scope: ', registration.scope);
+            })
+            .catch(err => {
+              console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+      }
+    </script>
 </body>
 </html>
